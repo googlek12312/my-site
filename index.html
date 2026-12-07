@@ -1,0 +1,305 @@
+html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Хроники Империи — Мобильная стратегия</title>
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --bg-card: #111827;
+      --bg-card-alt: #161f33;
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --blue: #3b82f6;
+      --red: #ef4444;
+      --green: #10b981;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Навигация */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 11, 20, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo { font-size: 1.25rem; font-weight: 800; color: var(--gold); letter-spacing: 0.5px; }
+    .nav-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* Главный экран */
+    header {
+      background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #070b14 75%);
+      padding: 80px 20px 90px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--gold-light);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: 3.1rem; font-weight: 800; margin-bottom: 18px; line-height: 1.15; }
+    .subtitle { font-size: 1.15rem; color: var(--muted); max-width: 660px; margin: 0 auto 32px; }
+    .hero-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+    .btn {
+      padding: 14px 26px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-gold { background: var(--gold); color: #070b14; }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-dark { background: var(--bg-card); color: var(--text); border: 1px solid #374151; }
+    .btn-dark:hover { background: #1f2937; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: #dc2626; }
+
+    /* Панель статистики */
+    .stats-grid {
+      max-width: 1000px;
+      margin: -45px auto 40px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    }
+    .stat-val { font-size: 1.9rem; font-weight: 800; color: var(--gold); }
+    .stat-lbl { font-size: 0.9rem; color: var(--muted); margin-top: 4px; }
+
+    /* Секции */
+    .container { max-width: 1100px; margin: 0 auto; padding: 64px 20px; }
+    .sec-title { font-size: 2.1rem; font-weight: 800; text-align: center; margin-bottom: 12px; }
+    .sec-sub { text-align: center; color: var(--muted); max-width: 620px; margin: 0 auto 44px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: 0.25s;
+    }
+    .card:hover { border-color: #374151; transform: translateY(-4px); }
+    .icon-box {
+      width: 52px;
+      height: 52px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 18px;
+    }
+    .card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Вкладки фракций */
+    .tabs { display: flex; justify-content: center; gap: 12px; margin-bottom: 28px; flex-wrap: wrap; }
+    .tab {
+      background: var(--bg-card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    .faction-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .faction-box { grid-template-columns: 1fr; }
+      h1 { font-size: 2.2rem; }
+    }
+    .bonus-ul { list-style: none; margin-top: 18px; }
+    .bonus-ul li { padding: 10px 0; border-bottom: 1px solid var(--border); color: #e5e7eb; }
+    .bonus-ul li:last-child { border-bottom: none; }
+    .bonus-ul span { color: var(--gold); font-weight: 700; }
+    .tactic-card {
+      background: var(--bg-dark);
+      border: 1px solid #1f2937;
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    /* Герои */
+    .hero-card {
+      background: linear-gradient(180deg, #161f33 0%, #111827 100%);
+      border: 1px solid #283548;
+      border-radius: 16px;
+      padding: 26px;
+    }
+    .role-tag { font-size: 0.78rem; text-transform: uppercase; color: var(--blue); font-weight: 700; letter-spacing: 0.5px; }
+    .stat-row { margin-top: 12px; }
+    .stat-row-top { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 5px; }
+    .progress { background: var(--bg-dark); height: 8px; border-radius: 99px; overflow: hidden; }
+    .progress-bar { height: 100%; background: var(--gold); border-radius: 99px; }
+
+    /* Симулятор */
+    .sim-wrapper {
+      background: linear-gradient(135deg, #111827 0%, #1e1b4b 100%);
+      border: 1px solid #3730a3;
+      border-radius: 20px;
+      padding: 36px;
+    }
+    .sim-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin: 28px 0;
+    }
+    .sim-tile {
+      background: rgba(7, 11, 20, 0.75);
+      border: 1px solid #312e81;
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+    }
+    .sim-tile span { font-size: 0.88rem; color: var(--muted); }
+    .sim-tile strong { display: block; font-size: 1.6rem; color: var(--gold); margin-top: 4px; }
+    .sim-controls { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 22px; }
+    .sim-console {
+      background: var(--bg-dark);
+      border: 1px solid #1f2937;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      font-family: Consolas, monospace;
+      font-size: 0.95rem;
+      color: var(--green);
+    }
+
+    /* FAQ */
+    .faq-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .faq-card h4 { font-size: 1.1rem; margin-bottom: 10px; color: #fff; }
+    .faq-card p { color: var(--muted); font-size: 0.94rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <div class="logo">⚔️ ХРОНИКИ ИМПЕРИИ</div>
+      <div class="nav-links">
+        <a href="#features">Об игре</a>
+        <a href="#factions">Фракции</a>
+        <a href="#heroes">Герои</a>
+        <a href="#simulator">Мини-игра</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <div class="badge">СЕЗОН 4: «ВЛАДЫКИ СЕВЕРА» УЖЕ В ИГРЕ</div>
+    <h1>Создай великую империю.<br>Завоюй весь континент.</h1>
+    <p class="subtitle">Мобильная тактическая стратегия нового поколения. Стройте цитадели, изучайте древние технологии, заключайте союзы и участвуйте в масштабных осадах в реальном времени.</p>
+    <div class="hero-btns">
+      <button class="btn btn-gold" onclick="alert('Демо-ссылка: игра готова к загрузке в Google Play и App Store!')">📱 Скачать бесплатно</button>
+      <a href="#simulator" class="btn btn-dark">🎮 Играть в симулятор</a>
+    </div>
+  </header>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-val">4.9 ★</div>
+      <div class="stat-lbl">Оценка игроков</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">2.4M+</div>
+      <div class="stat-lbl">Скачиваний</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">42</div>
+      <div class="stat-lbl">Героя и командира</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">200 vs 200</div>
+      <div class="stat-lbl">Войны альянсов</div>
+    </div>
+  </div>
+
+  <section id="features" class="container">
+    <h2 class="sec-title">Особенности игрового процесса</h2>
+    <p class="sec-sub">Глубокая экономика и честная тактика без искусственных ограничений.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon-box">🗺️</div>
+        <h3>Бесшовная карта мира</h3>
